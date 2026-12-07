@@ -10,28 +10,20 @@ app = Flask(__name__)
 def home():
     return render_template('index.html')
 
-def space_seperated(s1,s2):
-    c=0
-    if (len(s2)<len(s1)):
-        for i in s2:
-            for j in s1:            
-                if i==j:
-                    c+=1
-        if c==len(s2):
-            return 1
-        else:
-            return 0
-    else:
-        for i in s1:
-            for j in s2:            
-                if i==j:
-                    c+=1
-        if c==len(s1):
-            return 1
-        else:
-            return 0
+def space_seperated(s1, s2):
+    """Return 1 when the smaller token multiset is contained in the larger."""
+    from collections import Counter
+
+    left = Counter(s1)
+    right = Counter(s2)
+    smaller, larger = (left, right) if sum(left.values()) <= sum(right.values()) else (right, left)
+    return int(not (smaller - larger))
+
 
 def Most_Common(lst):
+    """Return the most frequent item, rejecting empty input clearly."""
+    if not lst:
+        raise ValueError("Most_Common requires at least one item")
     data = Counter(lst)
     return data.most_common(1)[0][0]
 
