@@ -32,9 +32,9 @@ def Most_Common(lst):
 def predict():
 
 	int_features = [str(x) for x in request.form.values()]
-	test_string=int_features[0]
+	test_string=int_features[0] if int_features else ""
 	#print(test_string)
-	if test_string==" ":
+	if not test_string.strip():
 		return render_template('index.html', prediction_text="Please fill in some symptoms")
 	else:
 		s1=test_string.split(",")
